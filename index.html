@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCADIA Imóveis | O Conforto da Sua Família</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #9C1B58;
+            --primary-dark: #6B0E3B;
+            --primary-light: #B8286E;
+            --accent: #E5A93C;
+            --accent-hover: #C88E28;
+            --dark: #12131A;
+            --dark-card: #1A1C24;
+            --light-bg: #FAFAFC;
+            --white: #FFFFFF;
+            --text-main: #2B2D42;
+            --text-muted: #6C757D;
+            --border: #E8EBEF;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(156, 27, 88, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 16px rgba(156, 27, 88, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-schedule-nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(156, 27, 88, 0.25);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-schedule-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(156, 27, 88, 0.35);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 6% 90px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            background: radial-gradient(circle at top right, rgba(156, 27, 88, 0.05) 0%, transparent 60%);
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(156, 27, 88, 0.08);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(156, 27, 88, 0.15);
+        }
+
+        .hero-title {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .cursive {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        /* Price Banner Box */
+        .hero-price-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.8rem 2.2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-price-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .price-info label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .price-info .amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .price-info .currency {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(156, 27, 88, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(156, 27, 88, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(156, 27, 88, 0.03);
+        }
+
+        /* Hero Media Showcase */
+        .hero-gallery-container {
+            position: relative;
+        }
+
+        .main-hero-card {
+            background: var(--white);
+            padding: 12px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-hero-img-wrapper {
+            width: 100%;
+            height: 380px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-live {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(8px);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-live span {
+            width: 8px;
+            height: 8px;
+            background: #22C55E;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #22C55E;
+        }
+
+        .floating-stat-box {
+            position: absolute;
+            bottom: -25px;
+            right: -20px;
+            background: var(--white);
+            padding: 1.2rem 1.6rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3;
+            border: 1px solid var(--border);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(229, 169, 60, 0.15);
+            color: var(--accent-hover);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 90px 6%;
+        }
+
+        .section-title-wrapper {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-main-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .section-sub-title {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 10px;
+        }
+
+        /* Features / Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2.2rem 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(156, 27, 88, 0.2);
+        }
+
+        .spec-icon-box {
+            width: 56px;
+            height: 56px;
+            background: rgba(156, 27, 88, 0.08);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--dark);
+        }
+
+        .spec-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Floor Plan & Blueprint Section */
+        .blueprint-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .blueprint-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .blueprint-content {
+            padding: 4rem;
+        }
+
+        .blueprint-features-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .blueprint-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .blueprint-item i {
+            color: #22C55E;
+            font-size: 1.1rem;
+            background: rgba(34, 197, 94, 0.1);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blueprint-visual {
+            background: #F1F4F9;
+            padding: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+        }
+
+        .blueprint-img-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .blueprint-img-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Schedule Visit Form Section */
+        .schedule-section {
+            background: linear-gradient(135deg, #1A1C24 0%, #0F1015 100%);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 5rem 6%;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .schedule-info h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .schedule-info p {
+            color: #A0A5B5;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .schedule-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .perk-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .perk-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(156, 27, 88, 0.25);
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styling */
+        .booking-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 2.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #D1D5DB;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            color: var(--white);
+            font-size: 0.98rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 4px rgba(156, 27, 88, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #838996;
+        }
+
+        select.form-control option {
+            background: #1A1C24;
+            color: var(--white);
+        }
+
+        .btn-whatsapp-submit {
+            width: 100%;
+            background: #25D366;
+            color: var(--white);
+            border: none;
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            margin-top: 1rem;
+        }
+
+        .btn-whatsapp-submit:hover {
+            background: #1EBE5D;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Mortgage Calculator Widget */
+        .calc-box {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .calc-result {
+            background: var(--light-bg);
+            border-radius: var(--radius-sm);
+            padding: 2rem;
+            text-align: center;
+            border: 1px dashed var(--primary);
+        }
+
+        /* Brokers Contact Cards Section */
+        .brokers-section {
+            background: var(--light-bg);
+        }
+
+        .brokers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .broker-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .broker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .broker-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(156, 27, 88, 0.1), rgba(229, 169, 60, 0.15));
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        .broker-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .broker-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .broker-phone {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .btn-broker-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #25D366;
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-broker-wa:hover {
+            background: #1EBE5D;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 6% 30px;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: #9CA3AF;
+            margin-top: 1rem;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--white);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-col a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 30px;
+            text-align: center;
+            color: #6B7280;
+            font-size: 0.88rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 130px;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-price-card {
+                max-width: 500px;
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .blueprint-grid, .schedule-grid, .calc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .schedule-section {
+                padding: 3rem 5%;
+            }
+
+            .booking-card {
+                padding: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/244947100765?text=Ol%C3%A1!%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20im%C3%B3veis%20ROCADIA." class="floating-wa" target="_blank" title="Fale pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Header / Navigation -->
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-house-chimney-window"></i>
+            </div>
+            <div class="logo-text">
+                <h1>ROCADIA</h1>
+                <span>Imóveis</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#caracteristicas">Características</a>
+            <a href="#planta">Planta Baixa</a>
+            <a href="#simulador">Simulador</a>
+            <a href="#agendamento">Agendar Visita</a>
+            <a href="#contactos">Corretores</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#agendamento" class="btn-schedule-nav">
+                <i class="fa-regular fa-calendar-check"></i> Marcar Visita
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <i class="fa-solid fa-house-circle-check"></i> Empreendimento Exclusivo
+            </div>
+            
+            <h1 class="hero-title">
+                A felicidade da sua <span class="highlight">Família</span> está no conforto da sua <span class="cursive">Casa</span>.
+            </h1>
+            
+            <p class="hero-desc">
+                Projecto residencial moderno com casas de alto padrão, localização privilegiada e condições facilitadas de acesso. O espaço dos seus sonhos agora ao seu alcance.
+            </p>
+
+            <div class="hero-price-card">
+                <div class="price-info">
+                    <label>Valor Especial de Entrada</label>
+                    <div>
+                        <span class="amount">3.500.000,00</span> 
+                        <span class="currency">Kz</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <span style="background: rgba(34, 197, 94, 0.1); color: #16A34A; padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.85rem;">
+                        <i class="fa-solid fa-bolt"></i> Disponível
+                    </span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#agendamento" class="btn-primary">
+                    <i class="fa-solid fa-calendar-plus"></i> Agendar Visita Presencial
+                </a>
+                <a href="#planta" class="btn-outline">
+                    <i class="fa-solid fa-map-location-dot"></i> Ver Planta Baixa
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Right Media Showcase -->
+        <div class="hero-gallery-container">
+            <div class="main-hero-card">
+                <div class="main-hero-img-wrapper">
+                    <span class="badge-live"><span></span> Em Construção & Prontas</span>
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" id="heroDisplayImg" alt="Casa ROCADIA">
+                </div>
+            </div>
+
+            <div class="floating-stat-box">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h4 style="font-weight: 800; font-size: 1.1rem; color: var(--dark);">Condomínio Fechado</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Segurança & Qualidade de Vida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features / Amenities -->
+    <section id="caracteristicas">
+        <div class="section-title-wrapper">
+            <span class="section-tag">Conforto & Estrutura</span>
+            <h2 class="section-main-title">Tudo O Que Sua Família Merece</h2>
+            <p class="section-sub-title">Concebido para proporcionar máxima funcionalidade, privacidade e bem-estar para o seu dia a dia.</p>
+        </div>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-icon-box">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <h3>Suíte Privativa + 2 Quartos</h3>
+                <p>Quartos acolhedores com iluminação natural abundante e espaço para roupeiros embutidos.</p>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon-box">
+                    <i class="fa-solid fa-couch"></i>
+                </div>
+                <h3>Sala Comum Espaçosa</h3>
+                <p>Ambiente perfeito para momentos em família e recepção de convidados com elegância.</p>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon-box">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <h3>Cozinha Moderna</h3>
+                <p>Cozinha prática com layout otimizado e fácil integração com os restantes ambientes.</p>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon-box">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <h3>Estacionamento Privativo</h3>
+                <p>Vaga de garagem garantida dentro do perímetro de segurança da residência.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floor Plan & Blueprint Section -->
+    <section id="planta" style="padding-top: 0;">
+        <div class="blueprint-section">
+            <div class="blueprint-grid">
+                <div class="blueprint-content">
+                    <span class="section-tag">Planta Arquitetónica</span>
+                    <h2 class="section-main-title" style="margin-bottom: 1rem;">Distribuição Inteligente dos Espaços</h2>
+                    <p style="color: var(--text-muted);">
+                        Cada metro quadrado foi planeado para oferecer facilidade de circulação, ventilação natural cruzada e privacidade entre os cômodos.
+                    </p>
+
+                    <ul class="blueprint-features-list">
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> 1 Suíte Master Privativa</li>
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> 2 Quartos Individuais Espaçosos</li>
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> Sala de Estar e Jantar Integradas</li>
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> Cozinha Funcional e Hall de Distribuição</li>
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> Casa de Banho Geral (W.C)</li>
+                        <li class="blueprint-item"><i class="fa-solid fa-check"></i> Quintal / Área Externa Privativa</li>
+                    </ul>
+                </div>
+
+                <div class="blueprint-visual">
+                    <div class="blueprint-img-card">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=700&q=80" alt="Planta Baixa Rocadia">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">
+                            <i class="fa-solid fa-file-invoice"></i> Planta Humanizada do Imóvel
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIT SCHEDULING FORM SECTION (INTEGRATED WITH WHATSAPP) -->
+    <section class="schedule-section" id="agendamento">
+        <div class="schedule-grid">
+            <div class="schedule-info">
+                <span style="color: var(--primary-light); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; display: block; margin-bottom: 10px;">
+                    Visita Guiada
+                </span>
+                <h2>Agende Sua Visita com Nossos Corretores</h2>
+                <p>Escolha a melhor data e horário para conhecer a sua futura casa no local. Nossa equipa acompanhará todo o percurso e esclarecerá as suas dúvidas.</p>
+
+                <div class="schedule-perks">
+                    <div class="perk-item">
+                        <div class="perk-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4 style="font-size: 1rem;">Atendimento Personalizado</h4>
+                            <p style="font-size: 0.88rem; color: #9CA3AF;">Acompanhamento exclusivo do início ao fim.</p>
+                        </div>
+                    </div>
+                    <div class="perk-item">
+                        <div class="perk-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <div>
+                            <h4 style="font-size: 1rem;">Simulação no Local</h4>
+                            <p style="font-size: 0.88rem; color: #9CA3AF;">Análise das condições de pagamento na hora.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="booking-card">
+                <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; text-align: center; color: var(--white);">
+                    Formulário de Agendamento
+                </h3>
+
+                <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fa-regular fa-user"></i> Nome Completo</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="Digite o seu nome" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phoneNum"><i class="fa-solid fa-phone"></i> Telefone / WhatsApp</label>
+                            <input type="tel" id="phoneNum" class="form-control" placeholder="+244 9XX XXX XXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="brokerSelect"><i class="fa-solid fa-user-tie"></i> Corretor Destaque</label>
+                            <select id="brokerSelect" class="form-control">
+                                <option value="244947100765">Geral / Disponível (+244 947100765)</option>
+                                <option value="244922270745">Corretor (+244 922270745)</option>
+                                <option value="244925500073">Corretor (+244 925500073)</option>
+                                <option value="244947100798">Corretor (+244 947100798)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitDate"><i class="fa-regular fa-calendar"></i> Data Preferencial</label>
+                            <input type="date" id="visitDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitTime"><i class="fa-regular fa-clock"></i> Horário</label>
+                            <select id="visitTime" class="form-control" required>
+                                <option value="09:00">09:00 Manhã</option>
+                                <option value="11:00">11:00 Manhã</option>
+                                <option value="14:00">14:00 Tarde</option>
+                                <option value="16:00">16:00 Tarde</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes"><i class="fa-regular fa-comment-dots"></i> Alguma observação? (Opcional)</label>
+                        <input type="text" id="notes" class="form-control" placeholder="Ex: Gostaria de saber mais sobre prazos de entrega">
+                    </div>
+
+                    <button type="submit" class="btn-whatsapp-submit">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> Confirmar Agendamento no WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Entry Calculator Widget -->
+    <section id="simulador" style="padding-top: 10px;">
+        <div class="calc-box">
+            <div class="section-title-wrapper" style="margin-bottom: 2rem;">
+                <span class="section-tag">Planeamento Financeiro</span>
+                <h2 class="section-main-title">Simulador de Entrada Facilitada</h2>
+                <p class="section-sub-title">Calcule o investimento inicial e entenda como dar o primeiro passo para garantir a sua casa.</p>
+            </div>
+
+            <div class="calc-grid">
+                <div>
+                    <div class="form-group">
+                        <label style="color: var(--dark); font-weight: 700;">Valor do Imóvel Estimado (Kz)</label>
+                        <input type="text" class="form-control" value="35.000.000,00 Kz" disabled style="background: #F3F4F6; color: var(--dark); font-weight: 700;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--dark); font-weight: 700;">Valor de Entrada (Kz)</label>
+                        <input type="text" class="form-control" value="3.500.000,00 Kz" disabled style="background: rgba(156, 27, 88, 0.08); color: var(--primary); font-weight: 800; border-color: var(--primary);">
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        *O valor fixo de entrada inicial garante a reserva imediata do seu imóvel.
+                    </p>
+                </div>
+
+                <div class="calc-result">
+                    <span style="text-transform: uppercase; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 1px;">
+                        Percentual de Entrada
+                    </span>
+                    <div style="font-size: 3.5rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0;">
+                        10%
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-main); font-weight: 600;">
+                        Entrada super facilitada com possibilidades de parcelamento do saldo remanescente.
+                    </p>
+                    <a href="#agendamento" class="btn-primary" style="margin-top: 1.2rem; font-size: 0.9rem; padding: 0.7rem 1.5rem;">
+                        Solicitar Proposta Completa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Broker Contact Cards Section -->
+    <section class="brokers-section" id="contactos">
+        <div class="section-title-wrapper">
+            <span class="section-tag">Equipa de Vendas</span>
+            <h2 class="section-main-title">Fale Com Um Corretor ROCADIA</h2>
+            <p class="section-sub-title">Linhas diretas para atendimento rápido via chamada ou mensagem no WhatsApp.</p>
+        </div>
+
+        <div class="brokers-grid">
+            <!-- Broker 1 -->
+            <div class="broker-card">
+                <div class="broker-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="broker-name">Atendimento Geral</h3>
+                <span class="broker-role">Consultor de Vendas</span>
+                <span class="broker-phone">+244 947 100 765</span>
+                <a href="https://wa.me/244947100765?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20corretor%20da%20ROCADIA." class="btn-broker-wa" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                </a>
+            </div>
+
+            <!-- Broker 2 -->
+            <div class="broker-card">
+                <div class="broker-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="broker-name">Equipa Comercial 02</h3>
+                <span class="broker-role">Especialista Imobiliário</span>
+                <span class="broker-phone">+244 922 270 745</span>
+                <a href="https://wa.me/244922270745?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20corretor%20da%20ROCADIA." class="btn-broker-wa" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                </a>
+            </div>
+
+            <!-- Broker 3 -->
+            <div class="broker-card">
+                <div class="broker-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="broker-name">Equipa Comercial 03</h3>
+                <span class="broker-role">Atendimento ao Cliente</span>
+                <span class="broker-phone">+244 925 500 073</span>
+                <a href="https://wa.me/244925500073?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20corretor%20da%20ROCADIA." class="btn-broker-wa" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                </a>
+            </div>
+
+            <!-- Broker 4 -->
+            <div class="broker-card">
+                <div class="broker-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="broker-name">Equipa Comercial 04</h3>
+                <span class="broker-role">Gestor de Reservas</span>
+                <span class="broker-phone">+244 947 100 798</span>
+                <a href="https://wa.me/244947100798?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20corretor%20da%20ROCADIA." class="btn-broker-wa" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="margin-bottom: 1rem;">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 style="color: var(--white);">ROCADIA</h1>
+                        <span style="color: #9CA3AF;">Imóveis</span>
+                    </div>
+                </a>
+                <p>Construindo lares modernos, seguros e confortáveis para o futuro da sua família em Angola.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#caracteristicas">Características</a></li>
+                    <li><a href="#planta">Planta Baixa</a></li>
+                    <li><a href="#agendamento">Agendar Visita</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Imóveis</h4>
+                <ul>
+                    <li><a href="#inicio">Casas T3</a></li>
+                    <li><a href="#inicio">Suítes Privativas</a></li>
+                    <li><a href="#inicio">Condomínio Fechado</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto Direto</h4>
+                <p style="color: #9CA3AF; margin-bottom: 0.5rem;"><i class="fa-solid fa-phone"></i> +244 947 100 765</p>
+                <p style="color: #9CA3AF;"><i class="fa-solid fa-location-dot"></i> Luanda, Angola</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ROCADIA Imóveis. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic for WhatsApp integration -->
+    <script>
+        // Set minimum visit date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('visitDate');
+            if(dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+
+        // WhatsApp Form Handler
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phoneNum').value.trim();
+            const brokerNumber = document.getElementById('brokerSelect').value;
+            const date = document.getElementById('visitDate').value;
+            const time = document.getElementById('visitTime').value;
+            const notes = document.getElementById('notes').value.trim();
+
+            // Format date to DD/MM/YYYY
+            let formattedDate = date;
+            if(date) {
+                const parts = date.split('-');
+                if(parts.length === 3) {
+                    formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+                }
+            }
+
+            // Construct Message
+            let message = `*SOLICITAÇÃO DE AGENDAMENTO - ROCADIA IMÓVEIS*\n\n`;
+            message += `👤 *Nome:* ${name}\n`;
+            message += `📞 *Telefone:* ${phone}\n`;
+            message += `📅 *Data da Visita:* ${formattedDate}\n`;
+            message += `⏰ *Horário:* ${time}\n`;
+            if(notes) {
+                message += `💬 *Observações:* ${notes}\n`;
+            }
+            message += `\n_Gostaria de confirmar a disponibilidade para esta visita._`;
+
+            // Encode text for URL
+            const encodedText = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${brokerNumber}?text=${encodedText}`;
+
+            // Open in new tab
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
